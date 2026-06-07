@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern Calculator</title>
+<link rel="stylesheet" href="calculator.css">
+</head>
+
+<body>
+
+<div class="calculator" id="calc">
+
+  <button class="dark-toggle" onclick="toggleDark()">Toggle Dark Mode</button>
+
+  <input type="text" id="display" class="display" disabled>
+
+  <div class="buttons">
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button class="operator" onclick="append('/')">÷</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button class="operator" onclick="append('*')">×</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button class="operator" onclick="append('-')">−</button>
+
+    <button onclick="append('0')">0</button>
+    <button onclick="append('.')">.</button>
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button class="operator" onclick="append('+')">+</button>
+
+    <button onclick="deleteLast()">DEL</button>
+    <button class="equal" onclick="calculate()" style="grid-column: span 3;">=</button>
+  </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let calc = document.getElementById("calc");
+
+// Add value
+function append(value) {
+  display.value += value;
+}
+
+// Clear
+function clearDisplay() {
+  display.value = "";
+}
+
+// Delete last
+function deleteLast() {
+  display.value = display.value.slice(0, -1);
+}
+
+// Calculate
+function calculate() {
+  try {
+    display.value = eval(display.value);
+  } catch {
+    display.value = "Error";
+  }
+}
+
+// Dark mode
+function toggleDark() {
+  calc.classList.toggle("dark");
+}
+
+// Keyboard support
+document.addEventListener("keydown", function(event) {
+  const key = event.key;
+
+  if (!isNaN(key) || "+-*/.".includes(key)) {
+    append(key);
+  } 
+  else if (key === "Enter") {
+    calculate();
+  } 
+  else if (key === "Backspace") {
+    deleteLast();
+  } 
+  else if (key.toLowerCase() === "c") {
+    clearDisplay();
+  }
+});
+</script>
+
+</body>
+</html>
